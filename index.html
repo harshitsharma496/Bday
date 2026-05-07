@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Lily! 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lily-white: #fffcf2;
+            --lily-pink: #f8ad9d;
+            --soft-green: #95d5b2;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #fffcf2, #ffdab9);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            margin-top: 50px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d62828;
+            font-size: 3.5rem;
+            margin: 0;
+        }
+
+        .flower-icon {
+            font-size: 2rem;
+            vertical-align: middle;
+        }
+
+        /* Polaroid Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1000px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(var(--r));
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 20;
+        }
+
+        .polaroid img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #f0f0f0;
+        }
+
+        .caption {
+            font-family: 'Pacifico', cursive;
+            text-align: center;
+            padding-top: 15px;
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        /* Floating Lily Flowers */
+        .lily-flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+            animation: floatLily 10s infinite linear;
+        }
+
+        @keyframes floatLily {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        .btn-container {
+            margin: 40px 0;
+            z-index: 30;
+        }
+
+        .magic-btn {
+            background: #ff8e91;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 142, 145, 0.4);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+        }
+
+        #hidden-msg {
+            display: none;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            border: 2px dashed var(--lily-pink);
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Birthday, Moon! <span class="flower-icon">🌙</span></h1>
+        <p>A garden of memories for my favorite person.</p>
+    </header>
+
+    <div class="gallery">
+        <div class="polaroid" style="--r: -3deg;">
+            <img src="photo1.jpeg" alt="Memory 1">
+            <div class="caption">The prettiest smile...</div>
+        </div>
+        <div class="polaroid" style="--r: 2deg;">
+            <img src="photo2.jpeg" alt="Memory 2">
+            <div class="caption">Favorite moment ❤️</div>
+        </div>
+        <div class="polaroid" style="--r: -1deg;">
+            <img src="photo3.jpeg" alt="Memory 3">
+            <div class="caption">Baddie✨</div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="magic-btn" onclick="showLove()">Click for my message 💌</button>
+    </div>
+
+    <div id="hidden-msg">
+        <p>Thanks for being in my life, Have a great year ahead enjoy your day</p>
+        <p><strong>Love you always!</strong></p>
+        <p><strong>Harshit Sharma</strong></p>
+    </div>
+
+    <script>
+        function showLove() {
+            document.getElementById('hidden-msg').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            
+            // Create flower rain
+            for(let i=0; i<30; i++) {
+                setTimeout(createLily, i * 100);
+            }
+        }
+
+        function createLily() {
+            const lily = document.createElement('div');
+            lily.className = 'lily-flower';
+            lily.innerHTML = '🌸'; // You can also use ⚜️ or 🌺
+            lily.style.left = Math.random() * 100 + 'vw';
+            lily.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            lily.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(lily);
+            
+            setTimeout(() => lily.remove(), 10000);
+        }
+
+        // Initial background flowers
+        setInterval(createLily, 2000);
+    </script>
+</body>
+</html>
